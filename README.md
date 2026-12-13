@@ -14,7 +14,7 @@ The 2025 edition ran from 31 July to 3 August 2025, and the site is now an archi
 
 - Node.js 24 or newer
 - pnpm 12
-- A PostgreSQL database
+- A PostgreSQL database, only to save registrations or run `pnpm export`: the archived site runs without one (see [Database](#database))
 
 ## Setup
 
@@ -76,6 +76,7 @@ The brand palette is defined once at the top of `src/app/globals.css` (`leaf`, `
 
 ## Database
 
+- Production has no database since 2026-10-06: its free Prisma Postgres store failed and blocked every deploy, so it was disconnected from the Vercel project, leaving `DISCORD_WEBHOOK_URL` as the only environment variable. The site builds and runs without one, since registration is closed. Saving registrations and `pnpm export` need a database connected again.
 - The schema lives in `prisma/schema.prisma`, with a single `Submission` model.
 - The connection URL is configured in `prisma.config.ts`, which reads `DATABASE_URL` from `.env`.
 - The app connects through the `@prisma/adapter-pg` driver adapter (`src/lib/prisma.ts`).
